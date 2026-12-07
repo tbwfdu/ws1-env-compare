@@ -95,6 +95,11 @@ pwsh ./Compare-WS1Environments.ps1 -Environment 'Prod=./ws1-env-compare-runs/<ru
 
 ## License
 
+The code in this repository is released under the MIT License (see
+[`LICENSE`](LICENSE)), except the files in the `probe/` folder, which are part
+of the WS1 Brownfield Probe and are covered by the Omnissa Flings License
+Agreement ([`probe/OMNISSA_FLINGS_LICENSE.txt`](probe/OMNISSA_FLINGS_LICENSE.txt)).
+
 The collector is built on the WS1 Brownfield Probe, an Omnissa Fling, so the
 **Omnissa Flings License Agreement is shown every time the script starts**,
 before any file is read or tenant is contacted. An earlier acceptance never
