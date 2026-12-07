@@ -1,0 +1,168 @@
+Omnissa Flings License Agreement
+v. 2026.0001
+
+This Omnissa Flings License Agreement (the “Agreement”) is between you (either you individually or the organization you represent) (“you” or “Licensee”), and Omnissa, LLC (“Omnissa”, “we”, or “us”), and covers your use of a Flings Offering. If you are accepting this Agreement on behalf of an organization, you represent that you are authorized to bind that organization. If you do not agree to the terms of this Agreement, then you must not install or use a Flings Offering. Capitalized terms used in this Agreement are defined throughout this document and in Section 1 (“Definitions”) below. THIS AGREEMENT GOVERNS YOUR USE OF AND ACCESS TO THE FLINGS OFFERINGS. YOU MAY USE THE FLINGS OFFERING ONLY AS PERMITTED BY THIS AGREEMENT, AND ONLY FOR NON-PRODUCTION ACTIVITY OR FOR INTERNAL BUSINESS USE CONNECTED TO THE USE OF OTHER OMNISSA SERVICE OFFERINGS OR SOFTWARE. WE PROVIDE THE FLINGS OFFERINGS STRICTLY “AS IS”, FREE OF CHARGE, AND WITHOUT ANY WARRANTY OR INDEMNIFICATION OF ANY KIND.
+
+1. DEFINITIONS
+
+“Documentation” means any printed and online written reference materials furnished to you in conjunction with the Flings Offering, including, without limitation, instructions, testing guidelines, and end user guides.
+
+“Flings Offering(s)” means the unreleased, concept version of any software, cloud service offering, app or tool offered, tagged as such and as found on Omnissa Customer Connect which may consist of: (i) software, in object form only, excluding any Open Source Software provided with the software (“Flings Software”), or (ii) a cloud service offering (“Flings Cloud Service”), as applicable; and any media and Documentation provided by Omnissa with that Flings Software or Flings Cloud Service.
+
+“Intellectual Property Rights” means all worldwide intellectual property rights, including copyrights, trademarks, service marks, trade secrets, patent, patent applications, and moral rights, whether registered or unregistered.
+
+“Open Source Software” means open source software components provided with a Flings Offering, that are licensed to you under the terms of the applicable open source software license agreements.
+
+“Updates” means a modification, error correction, bug fix, new release, or other update to or for a Flings Offering.
+
+“User” means any person who uses a Flings Offering under your credentials or accesses any content you may upload into or generate using a Flings Offering.
+
+“Content” means any and all applications, files, information, data, or other content that you or your Users upload to or publish or display through a Flings Offering. It does not include Performance Data or any technical data we may collect through our monitoring of your use of the Flings Offering.
+
+2. LICENSE GRANT, USE AND OWNERSHIP
+
+2.1 Limited License
+
+Subject to the terms and conditions of this Agreement, Omnissa grants you a non-exclusive, non-transferable, revocable, non-sublicenseable license to: (i) use the Flings Offering solely for internal testing, evaluation, and internal business use associated with the use of other Omnissa service offerings or software, including for consideration of whether or not to license or subscribe to a commercial version of the Flings Offering if any commercial version is or may become available, (ii) use the Documentation provided with the Flings Offering in support of your authorized use of the Flings Offering, and (iii) copy Flings Software for archival or backup purposes, provided that all titles, trade names, and trademark, copyright, patent, restricted rights, and other legal notices are retained on all copies. You must not use the Flings Offering (including the Documentation) except as expressly permitted in this Agreement. You must not use the Flings Offering in a production environment. If you do use the Flings Offering in a production environment, you do so at your own risk and expense.
+
+2.2 Flings Program
+
+You acknowledge that: (i) Omnissa has not publicly announced, other than through the Omnissa Customer Connect portal, the availability of the Flings Offering, (ii) the Flings Offering may contain features currently under development, (iii) Omnissa has not promised or guaranteed to you that the Flings Offering will be publicly announced or made commercially available in the future, (iv) Omnissa has no express or implied obligation to publicly announce or introduce the Flings Offering as a commercial offering, (v) Omnissa might not introduce an offering similar to or compatible with the Flings Offering, (vi) the Flings Offering may contain features, functionality, or modules that will not be included in any commercial version of the Flings Offering, or that will be marketed separately for additional fees, and (vii) any version number referenced is subject to change and does not in any way represent Omnissa’s commitment to release any offering, whether or not similar to the Flings Offering, in the future. Therefore, you expressly acknowledge and agree that any research or development that you may perform regarding the Flings Offering or any product or service associated with the Flings Offering is done entirely at your own expense and risk.
+
+2.3 Solicitation of Feedback
+
+As consideration for access to and use of a Flings Offering, you must, from time to time, as we may reasonably request, provide feedback (including offering comments and suggestions, and identifying potential errors and/or improvements) to Omnissa, and only to Omnissa, concerning the functionality and performance of the Flings Offering. You will provide the requested feedback in electronic form, in a manner that is convenient to you, and subject to reasonable availability of your personnel. Before you disclose to us any information under this Agreement that you consider to be your proprietary or confidential information, you must separately obtain our prior written approval to disclose that information to us; without our prior written approval, you must not disclose hat information to us. We may, in our sole discretion, use any feedback to expand, improve, or enhance our offerings. You grant Omnissa a non-exclusive, perpetual, irrevocable, royalty-free, transferable, sublicenseable, worldwide right and license to use, reproduce, disclose, distribute, perform, display, prepare derivative works of, and otherwise exploit the feedback without restriction in any manner and to make, have made, use, sell, offer to sell, and import any embodiment of the feedback. For avoidance of doubt, this provision survives termination of the Agreement.
+
+2.4 Performance Data
+
+The Flings Offering, and all performance data and test results, including without limitation, benchmark test results relating to the Flings Offering (“Performance Data”), are Omnissa’s Confidential Information, and must be treated in accordance with the terms of Section 4 (“Confidentiality”) of this Agreement. You must not publish or disclose to any third party any Performance Data relating to the Flings Offering.
+
+2.5 Acceptable Use
+
+(a) You and your Users may not: (1) resell or sublicense the Flings Offering; (2) use the Flings Offering (i) in a way prohibited by law, regulation, governmental order or decree; (ii) to violate the rights of others; (iii) to try to gain unauthorized access to, test the vulnerability of, or disrupt the Flings Offering, or any other product, service, device, data, account, or network; (iv) to spam or to distribute malware; (v) in a way that could harm the Flings Offering or impair anyone else’s use of it; (vi) in a way intended to work around the Flings Offering’s technical limitations or usage limits, if any; or (vii) in any application or situation where failure of the Flings Offering could lead to the death or serious bodily injury of any person, or to severe physical or environmental damage; or (3) use any part of the Flings Offering or any information we provide to you for your product development or for any other commercial purpose, including sales or marketing activities. You must ensure that your Users comply with the terms of this Agreement. You agree that if you become aware of any violation by one of your Users, you will terminate that User’s access immediately.
+
+(b) Except to the extent that applicable law prohibits restricting you from doing so, you may not, and you may not permit any third party to, sublicense, rent, lease, distribute, reproduce, create derivative works of, translate, reverse engineer, decompile, disassemble, or otherwise reduce to human perceivable form any portion of any Flings Software or accompanying Documentation.
+
+(c) You represent and warrant that you own or otherwise control all necessary rights to your Content. If you become aware that any Content or a User’s use of Content violates this Agreement, you must immediately (a) suspend access to or remove the applicable part of the Content, (b) suspend the User’s access, or (c) both, as needed to stop the violation. We may also require that you to do this within a certain time period. If you fail to comply with that request or if your Content or your User’s use of Content repeatedly violates this Agreement, then we may, at our sole discretion, suspend or terminate or disable access to your Content or your and your Users’ access to the Flings Offering, temporarily or permanently.
+
+2.6 Ownership
+
+(a) As between you and us, we and our licensors own and retain all right, title, and interest in and to the Intellectual Property Rights in all Flings Offerings, including all improvements, enhancements, modifications, and derivative works of a Flings Offering, subject only to the limited license granted in Section 2.1 of this Agreement. This includes any information that we collect and analyze in connection with any Flings Offering such as usage patterns and other information to improve and evolve our products and offerings. Your rights to use any Flings Offering are limited to those expressly granted in this Agreement. No other rights with respect to any Flings Offering or any related Intellectual Property Rights are implied. ALL RIGHTS NOT EXPRESSLY GRANTED UNDER THIS AGREEMENT ARE RESERVED TO OMNISSA.
+
+(b) As between you and us, you retain all right, title and interest, and all Intellectual Property Rights, in and to Content. Our rights to access and use Content are limited to those expressly granted in the Agreement. No other rights with respect to Content or any related Intellectual Property Rights are implied.
+
+2.7 No Support Services
+
+Omnissa is not obligated to provide any maintenance, technical support, or other support (including Updates) for any Flings Offering. If Omnissa, in its sole discretion, supplies or enables any Update, the Update will be deemed a Flings Offering under this Agreement and will be subject to the terms and conditions of this Agreement.
+
+2.8 Expenses
+
+Each party will bear its own expenses in connection with this Agreement. The Flings Offerings are provided to you free of charge.
+
+2.9 Third-Party Software
+
+Flings Software may enable a computer to run multiple instances of third-party guest operating systems and application programs. You acknowledge that you are responsible for obtaining any licenses necessary to operate any third-party software, including guest operating systems and application programs.
+
+2.10 Other Omnissa Service Offerings or Software
+
+As part of your access to or use of a Flings Offering, you may receive access to other Omnissa data, content, service offerings, software, or applications, which may be subject to separate terms. If so, those separate terms will prevail over this Agreement regarding your access to and use of that data, content, service offerings, software, or applications.
+
+2.11 Open Source Software
+
+Except for Sections 5 (“Limitation of Liability”), 6 (“Warranty Disclaimer”), and 8 (“Other Provisions”), the terms and conditions of this Agreement do not apply to any Open Source Software accompanying any Flings Software. That Open Source Software is provided under the terms of the open source license agreement or copyright notice accompanying the Open Source Software or in the open source licenses file accompanying the Flings Software.
+
+3. TERM, TERMINATION
+
+3.1 Termination by Act or Event
+
+Your rights with respect to the Flings Offering will terminate upon the first to occur of (a) the first General Availability (“GA”) release of a commercially available version of the Flings Offering, (b) expiration of the Flings Software based on the system date or license key expiration, (c) removal of the Flings Offering from the Flings program, or (d) termination by Omnissa, in its sole discretion, of your rights under this Agreement with respect to the Flings Offering. If you breach your confidentiality obligations as set forth in Section 4 (“Confidentiality”) of this Agreement, this Agreement and your rights with respect to a Flings Offering will automatically terminate without notice, and we may immediately revoke your access to the Flings Offering.
+
+3.2 Termination for Convenience
+
+Either you or Omnissa may terminate this Agreement or your rights with respect to a Flings Offering at any time for any reason or for no reason by providing the other party written notice of that termination, and, unless a later effective date is designated in the written notice, that termination will be effective immediately upon delivery of the notice.
+
+3.3 Effect of Termination
+
+Upon any expiration or termination of rights with respect to the Flings Offering under this Agreement, the rights and license granted to you under this Agreement, including your ability to access any Content stored in a Flings Offering, will immediately terminate. You must immediately cease using the Flings Offering and must destroy or render inaccessible any Flings Software, Documentation, and all other tangible items in your possession or control that contain Confidential Information.
+
+4. CONFIDENTIALITY
+
+As used in this Agreement, “Confidential Information” means the Flings Offering, all information regarding the Flings Offering (including any trade secrets, know-how, inventions, techniques, processes, and algorithms embodied in the Flings Offering), Documentation, Performance Data, any Updates, and any other information we provide to you under this Agreement, whether disclosed orally, in writing, or by examination or inspection, other than information that you can demonstrate: (i) was already known to you, other than under an obligation of confidentiality, at the time of disclosure; (ii) was generally available in the public domain at the time of disclosure to you; (iii) became generally available in the public domain after disclosure other than through any act or omission by you; (iv) was subsequently rightfully disclosed to you by a third party without any obligation of confidentiality; or (v) was independently developed by you without use of or reference to any information or materials disclosed by Omnissa or its suppliers. If you are required to disclose Confidential Information pursuant to any applicable law or a court order, you must notify us of the required disclosure promptly in writing and you must cooperate with us in any lawful action to contest or limit the scope of the required disclosure. “Confidential Information” includes any information relating to Omnissa products, product roadmaps, and other technical, business, financial and product development plans, forecasts, and strategies. You must not use any Confidential Information for any purpose other than as expressly authorized in this Agreement. You must not disclose any Confidential Information to any third party. Without limiting the foregoing, you must use at least the same degree of care that you use to prevent the disclosure of your own confidential information of like importance, but in no event less than reasonable care, to prevent the disclosure of any Confidential Information.
+
+5. LIMITATION OF LIABILITY
+
+THE FLINGS OFFERING IS PROVIDED TO YOU WITHOUT CHARGE, FOR LIMITED EVALUATION PURPOSES. THEREFORE, THE TOTAL LIABILITY OF OMNISSA ARISING OUT OF OR RELATED TO THIS AGREEMENT WILL NOT EXCEED $100.00 USD OR THE EQUIVALENT IN LOCAL CURRENCY. TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL OMNISSA HAVE ANY LIABILITY FOR ANY INDIRECT, INCIDENTAL, SPECIAL, OR CONSEQUENTIAL DAMAGES (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF BUSINESS PROFITS, BUSINESS INTERRUPTION, LOSS OF USEOF THE FLINGS OFFERING FOR ANY REASON, LOSS OF DATA, LOSS OF CONTENT, OR LOSS OF BUSINESS INFORMATION), HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY (INCLUDING CONTRACT, TORT, NEGLIGENCE, PRODUCT LIABILITY, OR OTHERWISE), EVEN IF A PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES, AND NOTWITHSTANDING ANY FAILURE OF ESSENTIAL PURPOSE OF ANY REMEDY.
+
+6. WARRANTY DISCLAIMER
+
+FLINGS OFFERINGS ARE PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, OMNISSA, ITS LICENSORS AND SERVICE PROVIDERS DISCLAIM ALL WARRANTIES, CONDITIONS, AND OTHER TERMS, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING ANY IMPLIED WARRANTIES OF MERCHANTABILITY, SATISFACTORY QUALITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, AND ANY WARRANTIES AND CONDITIONS ARISING FROM COURSE OF DEALING OR COURSE OF PERFORMANCE, RELATING TO ANY FLINGS OFFERING, ANY DOCUMENTATION, AND ANY MATERIALS OR SERVICES FURNISHED OR PROVIDED TO YOU UNDER THIS AGREEMENT. WE, OUR LICENSORS AND SERVICE PROVIDERS DO NOT WARRANT THAT A FLINGS OFFERING WILL BE UNINTERRUPTED OR FREE FROM DEFECTS, OR THAT A FLINGS OFFERING WILL MEET (OR IS DESIGNED TO MEET) YOUR BUSINESS REQUIREMENTS.
+
+7. DATA PROTECTION, SECURITY
+
+7.1 No Sensitive or Personal Data
+
+By accepting this Agreement, you warrant and represent that you understand that a Flings Offering is not intended to be used with any data of a commercial or sensitive nature. You must not submit or upload any personal data to a Flings Offering, including (a) personal data within the meaning of that term given in the Regulation 2016/679 (the EU General Data Protection Regulation) or (b) protected health information within the meaning of the United States Health Insurance Portability and Accountability Act.
+
+7.2 Monitoring
+
+We monitor the overall performance and stability of the infrastructure of any Flings Cloud Service. You must not block or interfere with that monitoring. If we reasonably believe a problem with a Flings Cloud Service may be attributable to your use of that offering or to Content, you must cooperate with us to identify the source of and to resolve that problem.
+
+7.3 Technical Data; Log Files.
+
+(a) Technical Data. We collect, process, and store technical and related information about your use of a Flings Offerings, including your devices, systems, applications, peripherals, internet protocol addresses, hardware identification, operating system, application software, peripheral hardware, number of active plugins and software development kits, the successful installation and launch of a Flings Offering, the amount of computing and storage resources purchased or consumed, user counts, third party licenses or services consumed, and other Flings Offering usage statistics (collectively, “Technical Data”). We use Technical Data to provide the Flings Offering; for internal statistical and analytical purposes; to facilitate support (if any); to provision Updates; to develop and improve Omnissa products and services; to track and manage our infrastructure, network, storage, and software; and for capacity planning, troubleshooting, and other forecasting purposes. We may share Technical Data with our affiliates and third party service providers for these purposes and as otherwise required by applicable law. To the extent technical data includes personal data, Omnissa’s Privacy Notice (https://static.omnissa.com/uploads/omnissa-products-and-services-privacy-notice.pdf ) applies. You are responsible for complying with all applicable privacy laws in your and your users’ use of a Flings Offering, including but not limited to notifying your users that such data is processed by Omnissa and providing them with a link to the Omnissa Privacy Notice.
+
+(b) Log Files. You acknowledge that correspondence and log files generated in conjunction with any communication or notice to us may contain sensitive, confidential, or personal information. You are solely responsible for taking the steps necessary to protect such data, including obscuring the logs or otherwise protecting such information prior to sending it to us.
+
+7.4 Security and Compliance
+
+You are responsible for ensuring that the security of the Flings Offering is appropriate for your intended use of the offering and Content. You are responsible for (a) protecting the security of Content, including without limitation, any access you might provide to Content by your employees, customers or other third parties, and in transit to and from the Flings Offering; (b) properly configuring the Flings Offering so that it is suitable for your use; (c) backing up Content to the extent required; (d) encrypting Content to the extent required; (e) providing any necessary notices to your users and obtaining any legally required consents from your Users concerning your use of a Flings Offering and Content; and (f) complying with any laws or regulations applicable to Content and your use of a Flings Offering.
+
+7.5 No Responsibility for Loss
+
+As between you and us, you are responsible for any losses or other consequences arising from your failure to encrypt or to back up Content, including any loss of or damage to any data.
+
+8. OTHER PROVISIONS
+
+8.1 Governing Law; Dispute Resolution
+
+This Agreement, and all disputes arising out of or related to this Agreement, will be governed by and construed under United States federal law and the laws of the State of California without reference to conflict of laws principles. The United Nations Convention for the International Sale of Goods does not apply. You agree to personal jurisdiction by and venue in the state and federal courts in Santa Clara County, California, and waive any objection to such jurisdiction and venue. If you are a consumer based in the European Union, you may make a claim in the courts of the country where you reside. Any claim you bring under this Agreement must be brought within one year after the cause of action arises, or such claim or cause of action is barred.
+
+8.2 Compliance with Laws; Export Control
+
+Each party will comply with all laws applicable to the actions contemplated by the Agreement. Further, You acknowledge that Flings Offering is subject to the Export Administration Regulations (“EAR”) of the United States. You may not export or re-export Flings Offering except in compliance with the EAR and related rules and regulations and other non-U.S. laws, as applicable. You shall not and shall not allow any third party to remove or export from the United States or allow or cause the export or re-export of the Flings Offering: (a) into (or to a national or resident of) any embargoed country (at the effective date of this Agreement as noted above, the Crimea, Donetsk, or Luhansk regions of Ukraine/Russia, Cuba, Iran, North Korea, and Syria); (b) to anyone on the U.S. Commerce Department’s prohibited parties lists (including but not limited to the Entity List, Denied Persons List, and Unverified List); (c) to any country to which such export or re-export is restricted or prohibited, or as to which the U.S. government or any agency thereof requires an export license or other governmental approval at the time of export or re-export without first obtaining such license or approval; or (d) in violation of any export or import restrictions, laws or regulations of any other applicable jurisdictions. You agree to the foregoing and warrant that you have appropriate systems and processes in place designed to ensure your compliance with clauses (a) through (d) above. Flings Offering is further restricted from being used for the design or development of nuclear, chemical, or biological weapons or missile technology without the prior permission of the U.S. government. Further, in connection with the Agreement and its access to and use of the Flings Offering, you will comply with all applicable economic or financial sanctions and trade embargoes. Refer to the Omnissa Export Control & Sanctions Compliance Notice posted at https://static.omnissa.com/uploads/export-control-information.pdf
+
+8.3 Unsolicited Feedback
+
+You may from time to time, at your own initiative, provide suggestions, comments, and feedback to Omnissa concerning the functionality and performance of the Flings Offering including, without limitation, identifying potential errors and improvements (collectively “Unsolicited Feedback”). Unsolicited Feedback that is provided by you to Omnissa may be freely used by Omnissa to improve or enhance its products and, accordingly, you grant Omnissa a nonexclusive, perpetual, irrevocable, royalty-free, transferable, sublicenseable, worldwide right and license to use, reproduce, disclose, make, have made, distribute, sell, offer for sale, import, display, perform, prepare derivative works of, permit unmodified binary distribution, and otherwise exploit such Feedback without restriction. For the avoidance of doubt, this provision survives termination of the Agreement.
+
+8.4 Entire Agreement; Modification
+
+This Agreement is the entire agreement between the parties relating to the Flings Offerings and the Flings program, and all other terms are rejected. No waiver or modification of this Agreement will be valid unless in a writing signed by each party. The waiver of a breach of any term of this Agreement will in no way be construed as a waiver of any other term or breach of this Agreement. If any provision of this Agreement is held by a court of competent jurisdiction to be unenforceable, the remaining provisions of this Agreement shall remain in full force and effect.
+
+8.5 Construction
+
+The headings of sections of this Agreement are for convenience and are not for use in interpreting this Agreement. As used in this Agreement, the word “including” means “including but not limited to.”
+
+8.6 Survival
+
+All provisions of this Agreement that are intended to survive termination or expiration of this Agreement for any reason will survive.
+
+8.7 Third Party Rights
+
+Other than as expressly set forth in this Agreement, this Agreement does not create any rights for any person who is not a party to it, and no person who is not a party to this Agreement may enforce any of its terms or rely on any exclusion or limitation contained in it.
+
+8.8 Force Majeure
+
+We will not be liable for any delay or failure to perform any obligations under this Agreement due to any cause beyond our reasonable control, including acts of God, labor disputes or other industrial disturbances, systemic electrical, telecommunications, or other utility failures, earthquakes, storms, or other elements of nature, pandemics, blockages, embargoes, riots, acts or orders of government, acts of terrorism, or war.
+
+8.9 Order of Precedence
+
+The terms of the Agreement will supersede and control any conflicting or additional terms and conditions that may be presented to you in connection with your use of a Flings Offering.
+
+8.10 Assignment
+
+You may not assign this Agreement or any rights or obligations hereunder, directly or indirectly, by operation of law, merger, acquisition of stock or assets, or otherwise, without our prior written consent. Any attempted assignment or transfer in violation of the foregoing will be null and void. Subject to the foregoing, this Agreement shall inure to the benefit of and be binding upon the parties and their respective successors and permitted assigns.
+
+8.11 Contact Information
+
+Please direct all notices and other correspondence to: Omnissa, LLC, 590 E Middlefield Road, Mountain View CA 94043, United States of America, or by email to Legal-Notices@omnissa.com.

@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__REPORT_TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+/* Prism tokens and component styles from blueprint-engine
+   (frontend/app/globals.css, components/ui/{badge,card,table,tabs,section-card}.tsx),
+   so the page reads like the console. Outfit loads from Google Fonts when
+   online and falls back to the system font offline. */
+:root {
+  --background: oklch(0.988 0.006 300);
+  --foreground: oklch(0.07 0.04 265);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.575 0.253 262);
+  --primary-foreground: oklch(1 0 0);
+  --muted: oklch(0.951 0.013 300);
+  --muted-foreground: oklch(0.383 0.044 260);
+  --accent: oklch(0.948 0.025 267);
+  --accent-foreground: oklch(0.449 0.222 264);
+  --border: oklch(0.914 0.009 300);
+  --input: oklch(0.867 0.008 300);
+  --radius: 0.5rem;
+  --chart-1: oklch(0.52 0.26 263);
+  --chart-2: oklch(0.45 0.24 290);
+  --chart-3: oklch(0.46 0.21 2);
+  --chart-4: oklch(0.55 0.16 145);
+  --chart-5: oklch(0.78 0.13 85);
+  --sunken: #efedf5;
+  --tertiary: #63616d;
+  --ok-bg: #cff8d3;   --ok-fg: #02782e;
+  --warn-bg: #f6ecbb; --warn-fg: oklch(0.35 0.09 85);
+  --bad-bg: #fee3e7;  --bad-fg: #b7014d;
+  --ok-mark: #22c55e; --warn-mark: #e0b100; --bad-mark: #e8356f;
+  --shadow-xs: 0 1px 2px rgba(22, 35, 63, 0.08);
+  --font-sans: "Outfit", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: oklch(0.12 0.04 270); --foreground: oklch(0.95 0.01 265); --card: oklch(0.19 0.06 270);
+    --primary: oklch(0.62 0.24 263); --muted: oklch(0.22 0.05 270); --muted-foreground: oklch(0.72 0.03 265);
+    --accent: oklch(0.30 0.12 263); --accent-foreground: oklch(0.85 0.12 263);
+    --border: oklch(0.28 0.05 270); --input: oklch(0.32 0.05 270);
+    --sunken: #050a20; --tertiary: #8a92ad;
+    --ok-bg: rgba(34, 197, 94, 0.16); --ok-fg: #6ee7a0;
+    --warn-bg: rgba(224, 177, 0, 0.18); --warn-fg: #f6d566;
+    --bad-bg: rgba(232, 53, 111, 0.18); --bad-fg: #ff9ab8;
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --background: oklch(0.12 0.04 270); --foreground: oklch(0.95 0.01 265); --card: oklch(0.19 0.06 270);
+  --primary: oklch(0.62 0.24 263); --muted: oklch(0.22 0.05 270); --muted-foreground: oklch(0.72 0.03 265);
+  --accent: oklch(0.30 0.12 263); --accent-foreground: oklch(0.85 0.12 263);
+  --border: oklch(0.28 0.05 270); --input: oklch(0.32 0.05 270);
+  --sunken: #050a20; --tertiary: #8a92ad;
+  --ok-bg: rgba(34, 197, 94, 0.16); --ok-fg: #6ee7a0;
+  --warn-bg: rgba(224, 177, 0, 0.18); --warn-fg: #f6d566;
+  --bad-bg: rgba(232, 53, 111, 0.18); --bad-fg: #ff9ab8;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; border-color: var(--border); }
+html, body { margin: 0; }
+body { background: var(--background); color: var(--foreground); font: 300 14px/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
+strong, b { font-weight: 500; }
+code, .mono { font-family: var(--font-mono); }
+button, input, select { font: inherit; color: inherit; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 48px; }
+@media (max-width: 640px) { .wrap { padding: 20px 16px 32px; } }
+.muted { color: var(--muted-foreground); }
+.small { font-size: 12px; }
+
+/* Header */
+header.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+header.top h1 { font-size: 24px; font-weight: 600; line-height: 1.2; }
+header.top .sub { color: var(--muted-foreground); font-size: 13px; margin-top: 6px; }
+
+/* Buttons and controls */
+.btn { height: 32px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--card); padding: 0 12px; cursor: pointer; font-size: 13px; font-weight: 400; box-shadow: var(--shadow-xs); }
+.btn:hover { background: var(--muted); }
+.btn svg { width: 15px; height: 15px; }
+.input { height: 32px; border: 1px solid var(--input); border-radius: var(--radius); background: var(--card); padding: 0 10px 0 32px; width: 240px; font-size: 13px; font-weight: 400;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2363616d' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 10px center; }
+@media (max-width: 640px) { .input { width: 100%; } }
+.input:focus, .btn:focus-visible, .seg button:focus-visible, .switch:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(13, 88, 255, 0.25); }
+
+/* Segmented control: pill track like the console's default Tabs list */
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--muted); }
+.seg button { border: 0; background: none; height: 26px; padding: 0 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted-foreground); }
+.seg button[aria-checked="true"] { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-xs); }
+
+/* Switch with its state written out */
+.switch-row { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 400; cursor: pointer; user-select: none; }
+.switch { position: relative; width: 36px; height: 20px; border-radius: 999px; border: 0; padding: 0; background: var(--input); cursor: pointer; flex-shrink: 0; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+.switch[aria-checked="true"] { background: var(--primary); }
+.switch[aria-checked="true"]::after { transform: translateX(16px); }
+.state { font-size: 12px; font-weight: 500; color: var(--muted-foreground); min-width: 22px; }
+.switch[aria-checked="true"] + .state { color: var(--accent-foreground); }
+
+/* Cards (components/ui/card.tsx) */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.card-h { padding: 16px 16px 0; }
+.card-h h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+.card-h p { margin: 4px 0 0; font-size: 13px; color: var(--muted-foreground); }
+.card-b { padding: 12px 16px 16px; }
+.grid { display: grid; gap: 16px; }
+.stack > * + * { margin-top: 16px; }
+
+/* Badges (components/ui/badge.tsx): sentence case, 12px medium */
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; border-radius: 999px; border: 1px solid transparent; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.b-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.b-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.b-bad { background: var(--bad-bg); color: var(--bad-fg); }
+.b-info { background: var(--accent); color: var(--accent-foreground); }
+.b-muted { background: var(--muted); color: var(--foreground); }
+.b-outline { border-color: var(--border); color: var(--foreground); }
+/* Count chips (tabs, category list): the console's default badge colour */
+.b-count { background: var(--accent); color: var(--accent-foreground); font-variant-numeric: tabular-nums; }
+.nav button[aria-current="true"] .b-count, .tab[aria-selected="true"] .b-count { background: var(--card); box-shadow: inset 0 0 0 1px var(--border); }
+
+/* Quiet status text: only differences get a coloured badge */
+.st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
+.st svg { width: 14px; height: 14px; flex-shrink: 0; }
+.st.ok { color: var(--ok-fg); }
+.st.quiet { color: var(--muted-foreground); }
+.st.na { color: var(--tertiary); font-style: italic; }
+.mark { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+.mark.warn { background: var(--warn-mark); } .mark.bad { background: var(--bad-mark); } .mark.ok { background: var(--ok-mark); } .mark.none { background: transparent; }
+
+/* Environment cards */
+.envs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); margin-bottom: 24px; }
+.env-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.env-card .name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+.env-card .og { font-size: 13px; overflow-wrap: anywhere; }
+.env-card .og code { font-size: 12px; color: var(--muted-foreground); background: var(--muted); padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+.env-card .where { font-size: 12px; color: var(--muted-foreground); overflow-wrap: anywhere; margin-top: 2px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--sunken); border-radius: var(--radius); }
+.metric { padding: 8px 12px; min-width: 0; }
+.metric b { display: block; font-size: 18px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.metric span { font-size: 12px; color: var(--muted-foreground); }
+.dot { width: 10px; height: 10px; border-radius: 999px; background: var(--env); flex-shrink: 0; display: inline-block; }
+.dot.sm { width: 8px; height: 8px; }
+.dot.hollow { background: transparent; box-shadow: inset 0 0 0 1.5px var(--env); opacity: .55; }
+details.gaps { font-size: 12px; color: var(--muted-foreground); }
+details.gaps summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
+details.gaps summary::-webkit-details-marker { display: none; }
+details.gaps summary svg { width: 14px; height: 14px; transition: transform .15s; }
+details.gaps[open] summary svg { transform: rotate(180deg); }
+details.gaps ul { margin: 6px 0 0; padding: 0 0 0 20px; }
+
+/* Tabs (components/ui/tabs.tsx, line variant) */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; overflow-x: auto; scrollbar-width: none; }
+.tab { position: relative; height: 40px; padding: 0 16px; border: 0; background: none; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--muted-foreground); white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.tab:hover { color: var(--foreground); background: color-mix(in oklab, var(--accent) 40%, transparent); }
+.tab[aria-selected="true"] { color: var(--primary); }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: -1px; height: 2px; background: var(--primary); border-radius: 2px; }
+.tab .badge { height: 20px; padding: 0 7px; font-size: 11px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 16px; }
+.toolbar .spacer { flex: 1; }
+
+/* Tables (components/ui/table.tsx) */
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-weight: 300; }
+thead th { background: var(--sunken); height: 40px; padding: 0 14px; text-align: left; font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--muted-foreground); white-space: nowrap; }
+thead th .dot { margin-right: 6px; vertical-align: -1px; }
+tbody td { padding: 10px 14px; border-top: 1px solid var(--border); vertical-align: middle; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.env, td.env { width: 180px; }
+tr.row { cursor: pointer; transition: background .1s; }
+tr.row:hover > td { background: color-mix(in oklab, var(--accent) 40%, transparent); }
+tr.row.open > td { background: color-mix(in oklab, var(--accent) 60%, transparent); }
+td.item { min-width: 220px; }
+td.item .nm { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+td.item .meta { display: block; font-size: 12px; color: var(--tertiary); margin-left: 18px; }
+td.item svg.chev { width: 14px; height: 14px; color: var(--muted-foreground); margin-left: auto; transition: transform .15s; }
+tr.row.open svg.chev { transform: rotate(180deg); }
+tr.detail > td { background: var(--sunken); padding: 14px 16px 16px; cursor: default; }
+.zero { color: var(--tertiary); }
+svg.nav-ic { width: 15px; height: 15px; flex-shrink: 0; color: var(--muted-foreground); }
+
+/* Setting comparison */
+.detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; font-size: 13px; }
+.detail-head .spacer { flex: 1; }
+.diff-tbl { font-size: 12px; }
+.diff-tbl thead th { background: var(--card); border-bottom: 1px solid var(--border); }
+.diff-tbl td { font-family: var(--font-mono); font-weight: 400; word-break: break-word; vertical-align: top; }
+.diff-tbl td.path { color: var(--muted-foreground); width: 34%; }
+.diff-tbl tr.chg td:not(.path) { background: color-mix(in oklab, var(--warn-bg) 70%, transparent); }
+.diff-tbl tr.chg td.path { color: var(--foreground); }
+.diff-tbl td.abs { color: var(--tertiary); font-style: italic; font-family: var(--font-sans); }
+
+/* Split layout: category nav + content */
+.split { display: grid; gap: 16px; grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.nav { padding: 6px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.nav button { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: var(--radius); cursor: pointer; font-size: 13px; font-weight: 400; min-height: 34px; }
+.nav button:hover { background: var(--muted); }
+.nav button[aria-current="true"] { background: var(--accent); color: var(--accent-foreground); font-weight: 500; }
+.nav button .n { margin-left: auto; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 6px; }
+.nav button .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--muted-foreground); }
+.nav .grp { padding: 12px 10px 4px; font-size: 12px; font-weight: 500; color: var(--muted-foreground); }
+.nav button.dim { color: var(--tertiary); }
+.tree-row { padding-left: calc(10px + var(--depth) * 16px) !important; }
+.presence { display: inline-flex; gap: 4px; align-items: center; }
+
+/* Summary strip under a section title */
+.summary { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted-foreground); }
+.summary span { display: inline-flex; align-items: center; gap: 6px; }
+.summary b { color: var(--foreground); font-variant-numeric: tabular-nums; }
+
+/* Overview */
+.kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kpis { grid-template-columns: minmax(0, 1fr); } }
+.kpi { padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.kpi .lbl { font-size: 13px; color: var(--muted-foreground); font-weight: 400; display: flex; align-items: center; gap: 8px; }
+.kpi .val { font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.kpi .val small { font-size: 14px; font-weight: 400; color: var(--muted-foreground); margin-left: 4px; }
+.meter { height: 6px; border-radius: 999px; background: var(--muted); overflow: hidden; display: flex; }
+.meter span { display: block; height: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted-foreground); margin-top: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.note { font-size: 12px; color: var(--muted-foreground); margin-top: 12px; }
+.callout { border-radius: var(--radius); padding: 10px 14px; font-size: 13px; margin-bottom: 12px; background: var(--accent); color: var(--accent-foreground); }
+.empty { border: 1px dashed var(--border); border-radius: var(--radius); background: color-mix(in oklab, var(--muted) 40%, transparent); padding: 40px 24px; text-align: center; color: var(--muted-foreground); }
+footer { margin-top: 32px; color: var(--tertiary); font-size: 12px; }
+@media print { .toolbar, .tabs, #theme { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 id="title"></h1>
+      <div class="sub" id="subtitle"></div>
+    </div>
+    <button class="btn" id="theme" type="button" aria-label="Switch between light and dark"></button>
+  </header>
+  <section class="grid envs" id="envs" aria-label="Environments"></section>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <main id="view"></main>
+  <footer id="footer"></footer>
+</div>
+
+<script type="application/json" id="report-data">/*__REPORT_DATA__*/null</script>
+<script>
+"use strict";
+(function () {
+  const DATA = JSON.parse(document.getElementById("report-data").textContent || "null");
+  const view = document.getElementById("view");
+  if (!DATA || !Array.isArray(DATA.environments) || DATA.environments.length < 2) {
+    view.innerHTML = '<div class="empty">No comparison data was embedded in this page.</div>';
+    return;
+  }
+
+  // ───────────────────────────── Categories ─────────────────────────────
+  // key: organizationGroupTree.resources key; raw: rawBlueprintData key;
+  // extract: the collector's Extract-<x>-<groupId> row (used to tell a
+  // failed collection apart from "nothing configured").
+  const CATEGORIES = [
+    { key: "smartGroups", raw: "SmartGroups", extract: "SmartGroups", label: "Smart Groups", icon: "users" },
+    { key: "deviceProfiles", raw: "DeviceProfiles", extract: "Profiles", label: "Device Profiles", icon: "phone" },
+    { key: "applications", raw: "Applications", extract: "Applications", label: "Applications", icon: "app" },
+    { key: "compliancePolicies", raw: "CompliancePolicies", extract: "Compliance", label: "Compliance Policies", icon: "shield" },
+    { key: "baselines", raw: "Baselines", extract: "Baselines", label: "Baselines", icon: "db" },
+    { key: "tunnelConfigurations", raw: "TunnelConfigurations", extract: "Tunnel", label: "Tunnel Configurations", icon: "tunnel" },
+    { key: "scripts", raw: "Scripts", extract: "Scripts", label: "Scripts", icon: "term" },
+    { key: "sensors", raw: "Sensors", extract: "Sensors", label: "Sensors", icon: "pulse" },
+    { key: "freestyleWorkflows", raw: "FreestyleWorkflows", extract: "Workflows", label: "Freestyle Workflows", icon: "flow" },
+    { key: "dropShipProvisioning", raw: "DropShipProvisioning", extract: "DropShip", label: "Drop Ship Provisioning", icon: "truck" },
+    { key: "peripherals", raw: "Peripherals", extract: "Peripherals", label: "Peripherals", icon: "usb" },
+    { key: "staging", raw: "Staging", extract: "Staging", label: "Staging", icon: "box" },
+    { key: "certificateAuthorities", raw: "CertificateAuthorities", extract: "CertAuthorities", label: "Certificate Authorities", icon: "key" },
+    { key: "books", raw: "Books", extract: "Books", label: "Books", icon: "book" },
+    { key: "vppOrders", raw: "VppOrders", extract: "VppOrders", label: "VPP Orders", icon: "cart" },
+    { key: "workspaceOneContent", raw: "WorkspaceOneContent", extract: "Content", label: "WS1 Content", icon: "file" },
+    { key: "windowsPatchPolicies", raw: "WindowsPatchPolicies", extract: "WindowsPatches", label: "Windows Patch Policies", icon: "refresh" },
+    { key: "phasedDeploymentTemplates", raw: "PhasedDeploymentTemplates", extract: "PhasedDeployments", label: "Phased Deployment Templates", icon: "flow" },
+    { key: "assistRules", raw: "AssistRules", extract: "Assist", label: "Workspace ONE Assist", icon: "monitor" },
+  ];
+
+  // Lucide icon paths (the console's icon set).
+  // Categories the UEM API documents no Org Group-level read for (checked
+  // against the API reference). Shown as "No API available" when a snapshot
+  // has nothing for them, including older snapshots that tried and failed.
+  // Marker the collector adds to errors from endpoints this UEM version lacks.
+  const ENDPOINT_MISSING = "[endpoint not available on this UEM version]";
+
+  const NO_API = {
+  };
+
+  const ICONS = {
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    app: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',
+    db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/>',
+    tunnel: '<path d="M4 20V10a8 8 0 0 1 16 0v10"/><path d="M8 20v-8a4 4 0 0 1 8 0v8"/>',
+    term: '<path d="m4 17 6-6-6-6M12 19h8"/>',
+    pulse: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    flow: '<rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+    refresh: '<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M8 16H3v5"/>',
+    truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    usb: '<circle cx="10" cy="7" r="1"/><circle cx="4" cy="20" r="1"/><path d="M4.7 19.3 19 5M21 3l-3 1 2 2ZM9.26 7.68 5 12l2 5M10 14l5 2 3.5-3.5M18 12l1-1 1 1-1 1Z"/>',
+    box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+    key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+    book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    cart: '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/>',
+    building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    chev: '<path d="m6 9 6 6 6-6"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    minus: '<path d="M5 12h14"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  };
+  const icon = (name, cls) =>
+    `<svg class="${cls || ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ""}</svg>`;
+
+  const ENV_COLORS = ["var(--chart-1)", "var(--chart-3)", "var(--chart-4)", "var(--chart-2)", "var(--chart-5)", "#0891b2", "#9333ea", "#ea580c"];
+
+  // ───────────────────────────── Utilities ─────────────────────────────
+  const esc = (v) =>
+    String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const isRec = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
+  const hostOf = (url) => {
+    try { return new URL(url).host; } catch { return ""; }
+  };
+  const fmtDate = (iso) => {
+    const d = new Date(iso);
+    return isNaN(d) ? String(iso || "") : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  };
+  const listJoin = (arr) => (arr.length <= 1 ? arr.join("") : `${arr.slice(0, -1).join(", ")} and ${arr[arr.length - 1]}`);
+
+  // Ported from blueprint-engine frontend/lib/blueprint/brownfield/uem-resources-raw.ts
+  // so a resource's name is resolved exactly as the console resolves it.
+  const NAME_KEYS = ["name", "application_name", "ApplicationName", "display_name", "DisplayName", "ProfileName", "SmartGroupName", "scriptName", "sensorName", "Name", "update_name", "UpdateName", "policy_name", "PolicyName", "authority_name", "rule_name"];
+  const ENVELOPE_KEYS = ["SearchResults", "ResultSet", "Items", "items", "Results", "result_set", "TunnelConfigs"];
+  const envelopeRows = (v) => { for (const k of ENVELOPE_KEYS) if (Array.isArray(v[k])) return v[k].filter(isRec); return null; };
+  function rowsOf(value) {
+    if (Array.isArray(value)) {
+      // A one-item list holding a search envelope, from older snapshots.
+      if (value.length === 1 && isRec(value[0]) && envelopeRows(value[0])) return envelopeRows(value[0]);
+      return value.filter(isRec);
+    }
+    if (!isRec(value)) return [];
+    const inner = envelopeRows(value);
+    if (inner) return inner;
+    // Snapshots before 2026-10-20 saved a one-item category as the bare
+    // object instead of a one-item list: treat a named object as that item.
+    return nameOf(value) ? [value] : [];
+  }
+  function nameOf(rec) {
+    const scopes = isRec(rec.General) ? [rec, rec.General] : [rec];
+    for (const s of scopes) for (const k of NAME_KEYS) if (typeof s[k] === "string" && s[k] !== "") return s[k];
+    return null;
+  }
+  function platformOf(rec) {
+    const scopes = isRec(rec.General) ? [rec.General, rec] : [rec];
+    for (const s of scopes)
+      for (const k of ["platform", "Platform", "device_type", "DeviceType", "AppPlatform"])
+        if (s[k] != null && s[k] !== "" && typeof s[k] !== "object") return String(s[k]);
+    return null;
+  }
+
+  // Fields that always differ between tenants for the same logical resource
+  // (identifiers, owning Org Group, audit stamps, usage counters), so they'd
+  // make every item look changed. Skipped while the switch is on.
+  const KEEP_IDS = /^(bundle_?id|app_?id|package_?id|product_?id|identifier|external_?id)$/i;
+  // Counts that are settings an admin chooses, not fleet usage.
+  const CONFIG_COUNTS = /^(phase_?count|PhaseCount)$/i;
+  function isVolatileKey(k) {
+    if (KEEP_IDS.test(k)) return false;
+    if (/uuids?$/i.test(k)) return true;
+    if (/^(id|ids|version|recordcount|href|etag|value|rowversion|guid)$/i.test(k)) return true;
+    if (/(_id|[a-z0-9]Id|ID)$/.test(k)) return true;
+    if (/^(organization_?group|managed_?by|location_?group|root_?location_?group|root_?organization_?group|og_?)/i.test(k)) return true;
+    // Usage counters describe the fleet, not the resource's configuration.
+    if ((/(_count|Count)$/.test(k) && !CONFIG_COUNTS.test(k)) || /^(devices|device_count|assignment_status|application_size)$/i.test(k)) return true;
+    if (/^(date_?)?(created|modified|updated|published|uploaded|last_?modified|last_?updated|last_?seen|created_or_modified)/i.test(k)) return true;
+    if (/_(on|at|by)$/i.test(k)) return true;
+    if (/(Date|DateTime|Time|Timestamp)$/.test(k) && /^(Created|Modified|Updated|Published|Last|Upload)/.test(k)) return true;
+    return false;
+  }
+
+  function flatten(value, opts, prefix = "", out = new Map()) {
+    if (Array.isArray(value)) {
+      if (value.length === 0) { out.set(prefix, "[]"); return out; }
+      if (value.every((v) => !isRec(v) && !Array.isArray(v))) {
+        out.set(prefix, "[" + value.map((v) => norm(v, opts)).sort().join(", ") + "]");
+        return out;
+      }
+      // Entries that each have a distinct name are keyed by that name, so a
+      // different order in another tenant doesn't read as a difference.
+      const names = value.map((v) => (isRec(v) ? nameOf(v) : null));
+      const byName = names.every(Boolean) && new Set(names).size === names.length;
+      value.forEach((v, i) => flatten(v, opts, byName ? `${prefix}[${names[i]}]` : `${prefix}[${i}]`, out));
+      return out;
+    }
+    if (isRec(value)) {
+      const keys = Object.keys(value).sort((a, b) => a.localeCompare(b));
+      let wrote = false;
+      for (const k of keys) {
+        const path = prefix ? `${prefix}.${k}` : k;
+        if (opts.ignore && isVolatileKey(k)) {
+          // A reference to a smart group is compared by the group's name,
+          // which carries across tenants; any other identifier is skipped.
+          const named = /uuids?$/i.test(k) ? smartGroupNames(value[k], opts.sg) : null;
+          if (named === null) continue;
+          out.set(path, named);
+          wrote = true;
+          continue;
+        }
+        flatten(value[k], opts, path, out);
+        wrote = true;
+      }
+      if (!wrote && prefix) out.set(prefix, "{}");
+      return out;
+    }
+    out.set(prefix || "(value)", norm(value, opts));
+    return out;
+  }
+  // Returns the smart group name(s) for a UUID or list of UUIDs, or null when
+  // none of them is a known smart group in that environment.
+  function smartGroupNames(v, sg) {
+    if (!sg || !sg.size) return null;
+    const list = Array.isArray(v) ? v : [v];
+    if (!list.length || !list.every((x) => typeof x === "string")) return null;
+    const names = list.map((x) => sg.get(x.toLowerCase()));
+    if (!names.some(Boolean)) return null;
+    return "[" + names.map((n) => n || "(unknown smart group)").sort().join(", ") + "]";
+  }
+
+  function norm(v, opts) {
+    if (v === null || v === undefined) return "null";
+    let s = String(v);
+    if (opts.ignore && opts.hosts) for (const h of opts.hosts) if (h) s = s.split(h).join("{tenant}");
+    return s;
+  }
+
+  // ───────────────────────────── Model ─────────────────────────────
+  const ENVS = DATA.environments.map((e, i) => buildEnv(e, i));
+  const N = ENVS.length;
+
+  function buildEnv(e, index) {
+    const p = e.probe || {};
+    const og = p.organizationGroup || {};
+    const rawAll = isRec(p.rawBlueprintData) ? p.rawBlueprintData : {};
+    const rootKey = og.groupId && rawAll[og.groupId] ? og.groupId : Object.keys(rawAll)[0];
+    const raw = rootKey ? rawAll[rootKey] || {} : {};
+    const tree = isRec(p.organizationGroupTree) ? p.organizationGroupTree : null;
+    const errors = Array.isArray(p.errors) ? p.errors : [];
+    const tenant = p.tenant || {};
+    const hosts = [tenant.consoleUrl, tenant.deviceServicesUrl, tenant.apiUrl, tenant.accessTenantUrl, tenant.tunnelUrl].map(hostOf).filter(Boolean);
+
+    const categories = {};
+    for (const cat of CATEGORIES) {
+      const rows = rowsOf(raw[cat.raw]);
+      const treeEntry = tree && isRec(tree.resources) ? tree.resources[cat.key] : null;
+      const extractErr = errors.find((x) => typeof x.id === "string" && x.id.startsWith(`Extract-${cat.extract}-`));
+      let items, detail;
+      if (rows.length > 0) {
+        items = rows.map((r) => ({ name: nameOf(r) || "(unnamed)", platform: platformOf(r), record: r }));
+        detail = true;
+      } else if (treeEntry && Array.isArray(treeEntry.items) && treeEntry.items.length > 0) {
+        items = treeEntry.items.map((t) => ({ name: t.name || "(unnamed)", platform: t.platform || null, record: null }));
+        detail = false;
+      } else {
+        items = [];
+        detail = true;
+      }
+      const noApi = items.length === 0 && (NO_API[cat.key] || (treeEntry && treeEntry.noApi)) ? NO_API[cat.key] || treeEntry.noApi : null;
+      // A snapshot from an older version that never asked for this category
+      // has neither a raw entry nor a tree entry: that isn't "0 configured".
+      const absent = !noApi && items.length === 0 && !Object.prototype.hasOwnProperty.call(raw, cat.raw) && !treeEntry;
+      // The endpoint doesn't exist on this environment's UEM version: left
+      // out of the comparison, not reported as "none configured".
+      const unsupported = !noApi && items.length === 0 &&
+        Boolean((treeEntry && treeEntry.unsupported) || String(extractErr ? extractErr.message : "").includes(ENDPOINT_MISSING));
+      const error = noApi || (absent ? "Not in this snapshot: it was collected by a version of the tool that didn't read this category." : null) ||
+        (unsupported ? `Not available on this UEM version${p.uemVersion ? ` (${p.uemVersion})` : ""}: this version's API doesn't have the endpoint.` : null) ||
+        (items.length === 0 ? (extractErr ? extractErr.message : treeEntry && treeEntry.error) || null : null);
+      categories[cat.key] = {
+        items, detail,
+        // noapi: no documented endpoint; unavailable: 404 from the tenant;
+        // failed: any other error.
+        gap: noApi ? "noapi" : absent ? "absent" : unsupported ? "unsupported" :
+          error ? (/\b(401|403)\b/.test(String(error)) ? "forbidden" : /\b404\b/.test(String(error)) ? "unavailable" : "failed") : null,
+        error,
+        truncated: Boolean(treeEntry && treeEntry.truncated),
+      };
+    }
+    const sgNames = new Map();
+    const addSg = (id, name) => { if (typeof id === "string" && id && name) sgNames.set(id.toLowerCase(), String(name)); };
+    for (const it of categories.smartGroups.items) {
+      const r = it.record || {};
+      for (const k of ["SmartGroupUuid", "smart_group_uuid", "uuid", "Uuid"]) addSg(r[k], it.name);
+    }
+    const walkSg = (n) => {
+      if (!n) return;
+      const sgEntry = n.resources && n.resources.smartGroups;
+      for (const it of (sgEntry && sgEntry.items) || []) addSg(it.id, it.name);
+      for (const c of n.children || []) walkSg(c);
+    };
+    walkSg(tree);
+    return { index, label: e.label, source: e.source, color: ENV_COLORS[index % ENV_COLORS.length], probe: p, og, tenant, hosts, tree, categories, sgNames };
+  }
+
+  function gapReason(x) {
+    const m = String(x.error || "");
+    const code = /\b(4\d\d|5\d\d)\b/.exec(m);
+    if (x.gap === "noapi" || x.gap === "absent" || x.gap === "unsupported") return m;
+    if (x.gap === "forbidden") return `No permission (${(/\b(401|403)\b/.exec(m) || [, "401"])[1]}): the API client's admin role can't read this. Grant it read access to this area, then collect again.`;
+    if (x.gap === "unavailable") return "Not available through this tenant's API (404)";
+    if (code && code[1] === "400") return "API rejected the request (400)";
+    if (code) return `API error ${code[1]}`;
+    return m.length > 90 ? m.slice(0, 90) + "…" : m || "Unknown error";
+  }
+
+  const state = { tab: "overview", diffOnly: true, ignore: true, search: "", category: null, og: "", open: new Set(), allFields: new Set() };
+  try {
+    const saved = JSON.parse(localStorage.getItem("ws1-env-compare:prefs") || "{}");
+    if (typeof saved.diffOnly === "boolean") state.diffOnly = saved.diffOnly;
+  } catch { /* storage unavailable: defaults are fine */ }
+  // The ignore switch always starts on: a page that silently reopens with it
+  // off shows every resource as different, which reads as wrong data.
+  const savePrefs = () => {
+    try { localStorage.setItem("ws1-env-compare:prefs", JSON.stringify({ diffOnly: state.diffOnly })); } catch { /* ignore */ }
+  };
+
+  // ── Configuration comparison (peer to peer, no baseline) ──
+  const flatCache = new Map();
+  function flatFor(envIndex, item) {
+    const key = `${envIndex}|${state.ignore}`;
+    let m = flatCache.get(item);
+    if (!m) { m = new Map(); flatCache.set(item, m); }
+    if (!m.has(key)) {
+      const f = flatten(item.record, { ignore: state.ignore, hosts: ENVS[envIndex].hosts, sg: ENVS[envIndex].sgNames });
+      m.set(key, { f, sig: [...f].map(([k, v]) => `${k}\u0001${v}`).join("\u0002") });
+    }
+    return m.get(key);
+  }
+
+  function keyed(items) {
+    const seen = new Map();
+    return items.map((it) => {
+      const base = it.name.trim().toLowerCase();
+      const n = (seen.get(base) || 0) + 1;
+      seen.set(base, n);
+      return { key: n > 1 ? `${base} #${n}` : base, label: n > 1 ? `${it.name} (#${n})` : it.name, item: it };
+    });
+  }
+
+  const catCache = new Map();
+  // Each resource gets one of three statuses:
+  //   same     configured in every environment that was collected, settings identical
+  //   differs  configured everywhere, settings not identical
+  //   partial  configured in some environments only
+  // Environments whose collection of this category failed are left out.
+  function compareCategory(cat) {
+    const ck = `${cat.key}|${state.ignore}`;
+    if (catCache.has(ck)) return catCache.get(ck);
+    const rows = new Map();
+    for (const env of ENVS) {
+      for (const k of keyed(env.categories[cat.key].items)) {
+        if (!rows.has(k.key)) rows.set(k.key, { key: k.key, label: k.label, platform: k.item.platform, items: new Array(N).fill(null) });
+        rows.get(k.key).items[env.index] = k.item;
+      }
+    }
+    const collected = ENVS.filter((e) => !e.categories[cat.key].gap).map((e) => e.index);
+    const result = { cat, rows: [], same: 0, differs: 0, partial: 0, collected };
+    for (const r of rows.values()) {
+      const present = collected.filter((i) => r.items[i]);
+      const withDetail = present.filter((i) => r.items[i].record);
+      // Group environments with identical settings into variants A, B, ...
+      const sigToVariant = new Map();
+      const variant = new Array(N).fill(null);
+      for (const i of withDetail) {
+        const sig = flatFor(i, r.items[i]).sig;
+        if (!sigToVariant.has(sig)) sigToVariant.set(sig, sigToVariant.size);
+        variant[i] = sigToVariant.get(sig);
+      }
+      let changed = 0;
+      if (sigToVariant.size > 1) {
+        const flats = withDetail.map((i) => flatFor(i, r.items[i]).f);
+        const paths = new Set(flats.flatMap((f) => [...f.keys()]));
+        for (const p of paths) if (new Set(flats.map((f) => (f.has(p) ? f.get(p) : "\u0000"))).size > 1) changed++;
+      }
+      // With fewer than two environments collected there is nothing to
+      // compare against, so these rows count towards no result.
+      const status = collected.length < 2 ? "single" : present.length < collected.length ? "partial" : sigToVariant.size > 1 ? "differs" : "same";
+      if (status !== "single") result[status]++;
+      result.rows.push({ ...r, present, variant, variants: sigToVariant.size, changed, status, detailOnly: withDetail.length < present.length });
+    }
+    result.single = collected.length < 2;
+    const rank = { differs: 0, partial: 1, same: 2, single: 3 };
+    result.rows.sort((a, b) => rank[a.status] - rank[b.status] || a.label.localeCompare(b.label));
+    catCache.set(ck, result);
+    return result;
+  }
+  const categoryGapEverywhere = (cat) => ENVS.every((e) => e.categories[cat.key].gap);
+  const comparedCategories = () => CATEGORIES.filter((c) => !categoryGapEverywhere(c)).map(compareCategory).filter((r) => r.rows.length > 0);
+  const emptyCategories = () => CATEGORIES.filter((c) => !categoryGapEverywhere(c)).map(compareCategory).filter((r) => r.rows.length === 0).map((r) => r.cat);
+  const gapCategories = () => CATEGORIES.filter(categoryGapEverywhere);
+
+  // ── Org Group tree alignment ──
+  function alignTrees() {
+    const nodes = new Map();
+    const walk = (n, path, depth, envIndex, parentPath) => {
+      if (!nodes.has(path)) nodes.set(path, { path, depth, name: n.name || n.groupId || "(unnamed)", per: new Array(N).fill(null), children: [] });
+      const node = nodes.get(path);
+      node.per[envIndex] = n;
+      if (depth > 0) {
+        const parent = nodes.get(parentPath);
+        if (parent && !parent.children.includes(path)) parent.children.push(path);
+      }
+      for (const c of n.children || []) walk(c, `${path}/${(c.name || c.groupId || "").toLowerCase()}`, depth + 1, envIndex, path);
+    };
+    // Top Org Groups are aligned to each other regardless of name: each
+    // environment was collected from its own top Org Group.
+    for (const env of ENVS) if (env.tree) walk(env.tree, "", 0, env.index, null);
+    return nodes;
+  }
+  const OG_NODES = alignTrees();
+
+  // An aligned Org Group's name. Top Org Groups are matched by position, so
+  // their names can differ: show each distinct name, joined with " / ".
+  function ogLabel(n) {
+    const names = [...new Set(n.per.filter(Boolean).map((o) => o.name || o.groupId).filter(Boolean))];
+    return names.length ? names.join(" / ") : n.name;
+  }
+  const treeEnvs = ENVS.filter((e) => e.tree).map((e) => e.index);
+
+  function ogCompare(node) {
+    const rows = [];
+    for (const cat of CATEGORIES) {
+      const entries = node.per.map((o) => (o && o.resources ? o.resources[cat.key] : null));
+      if (entries.every((x) => !x)) continue;
+      const failed = entries.every((x, i) => !node.per[i] || !x || x.error);
+      if (failed) { rows.push({ cat, gap: true }); continue; }
+      const counts = entries.map((x) => (x && !x.error ? x.count : null));
+      const sets = entries.map((x) => new Set(((x && x.items) || []).map((it) => it.name || "(unnamed)")));
+      const union = [...new Set(sets.flatMap((s) => [...s]))].sort((a, b) => a.localeCompare(b));
+      const here = node.per.map((o, i) => (o && entries[i] && !entries[i].error ? i : -1)).filter((i) => i >= 0);
+      const uneven = union.filter((nm) => here.some((i) => !sets[i].has(nm)));
+      const differ = new Set(here.map((i) => counts[i])).size > 1 || uneven.length > 0;
+      rows.push({ cat, counts, sets, union, uneven, differ, empty: counts.every((c) => !c) });
+    }
+    return rows;
+  }
+  function ogDiffers(node) {
+    if (treeEnvs.some((i) => !node.per[i])) return true;
+    return ogCompare(node).some((r) => r.differ);
+  }
+
+  // ───────────────────────────── Rendering ─────────────────────────────
+  const badge = (label, tone, title) => `<span class="badge b-${tone}"${title ? ` title="${esc(title)}"` : ""}>${esc(label)}</span>`;
+  const envHead = (env) => `<span class="dot sm" style="--env:${env.color}"></span>${esc(env.label)}`;
+  const VARIANT = (n) => String.fromCharCode(65 + n);
+  const STATUS = {
+    same: { mark: "ok", label: "Identical" },
+    differs: { mark: "warn", label: "Settings differ" },
+    partial: { mark: "bad", label: "Not in every environment" },
+    single: { mark: "none", label: "Only collected in one environment" },
+  };
+  const matches = (text) => !state.search || String(text).toLowerCase().includes(state.search.toLowerCase());
+
+  function renderHeader() {
+    document.getElementById("title").textContent = DATA.title || "Configuration Comparison";
+    document.getElementById("subtitle").textContent =
+      `${listJoin(ENVS.map((e) => e.label))} · generated ${fmtDate(DATA.generatedAt)}` +
+      (DATA.personalDataRedacted ? " · personal data and secrets redacted" : " · secrets redacted");
+    document.getElementById("footer").textContent =
+      `${DATA.tool || "ws1-env-compare"} · Resources are matched by name within each category. ` +
+      "With the ignore switch on, identifiers, owning Org Group, audit timestamps and usage counts are left out of the comparison.";
+    paintThemeButton();
+  }
+
+  function paintThemeButton() {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.getElementById("theme").innerHTML = dark ? `${icon("sun")}Light` : `${icon("moon")}Dark`;
+  }
+
+  const countOgs = (n) => (n ? 1 + (n.children || []).reduce((x, ch) => x + countOgs(ch), 0) : 0);
+  const num = (v) => (v == null ? "–" : Number(v).toLocaleString());
+
+  function renderEnvCards() {
+    document.getElementById("envs").innerHTML = ENVS.map((env) => {
+      const st = (env.tree && env.tree.stats) || {};
+      const total = CATEGORIES.reduce((n, c) => n + env.categories[c.key].items.length, 0);
+      const gaps = CATEGORIES.filter((c) => env.categories[c.key].gap && env.categories[c.key].gap !== "noapi");
+      const host = hostOf(env.tenant.apiUrl) || hostOf(env.tenant.consoleUrl);
+      const where = [host, env.probe.uemVersion ? `UEM ${env.probe.uemVersion}` : null, env.probe.generatedAt ? `collected ${fmtDate(env.probe.generatedAt)}` : null].filter(Boolean).join(" · ");
+      const ogName = env.og.name || env.og.groupId || "Data unavailable";
+      return `<article class="card env-card">
+        <div>
+          <div class="name"><span class="dot" style="--env:${env.color}"></span>${esc(env.label)}</div>
+          <div class="og" style="margin-top:6px">${esc(ogName)}${env.og.groupId && env.og.groupId !== ogName ? `<code>${esc(env.og.groupId)}</code>` : ""}</div>
+          <div class="where">${esc(where || "Data unavailable")}</div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>${num(total)}</b><span>Resources</span></div>
+          <div class="metric"><b>${env.tree ? num(countOgs(env.tree)) : "–"}</b><span>Org Groups</span></div>
+          <div class="metric"><b>${num(st.devices)}</b><span>Devices</span></div>
+        </div>
+        ${gaps.length ? `<details class="gaps"><summary>${plural(gaps.length, "category", "categories")} not collected ${icon("chev")}</summary>
+          <ul>${gaps.map((c) => `<li>${esc(c.label)}: ${esc(gapReason(env.categories[c.key]))}</li>`).join("")}</ul></details>` : ""}
+      </article>`;
+    }).join("");
+  }
+
+  function renderTabs() {
+    const cats = comparedCategories();
+    const cfgDiff = cats.reduce((s, c) => s + c.differs + c.partial, 0);
+    const ogd = [...OG_NODES.values()].filter(ogDiffers).length;
+    const tabs = [["overview", "Overview", null], ["config", "Configuration", cfgDiff], ["orgs", "Org Groups", ogd]];
+    document.getElementById("tabs").innerHTML = tabs.map(([k, l, n]) =>
+      `<button class="tab" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${l}${n ? badge(String(n), "count", `${n} with differences`) : n === 0 ? badge("0", "muted", "No differences") : ""}</button>`).join("");
+  }
+
+  function toolbar({ ignore = false, placeholder = "Search" } = {}) {
+    return `<div class="toolbar">
+      <input class="input" type="search" data-search placeholder="${esc(placeholder)}" value="${esc(state.search)}" aria-label="${esc(placeholder)}">
+      <div class="seg" role="radiogroup" aria-label="Rows to show">
+        <button type="button" role="radio" data-show="diff" aria-checked="${state.diffOnly}">Differences</button>
+        <button type="button" role="radio" data-show="all" aria-checked="${!state.diffOnly}">Everything</button>
+      </div>
+      ${ignore ? `<label class="switch-row" title="Leave identifiers, owning Org Group, created/modified timestamps and usage counts out of the comparison, and treat each tenant's own host name as equal">
+        <button type="button" class="switch" role="switch" data-toggle="ignore" aria-checked="${state.ignore}" aria-label="Ignore IDs, timestamps and usage counts"></button>
+        <span class="state">${state.ignore ? "On" : "Off"}</span>
+        <span>Ignore IDs, timestamps and usage counts</span></label>` : ""}
+    </div>
+    ${ignore && !state.ignore ? `<div class="callout">Comparing every field, including identifiers and timestamps that always differ between tenants. Most resources will show as different.</div>` : ""}`;
+  }
+
+  // ── Overview ──
+  function renderOverview() {
+    const cats = comparedCategories();
+    const t = cats.reduce((a, c) => ({ same: a.same + c.same, differs: a.differs + c.differs, partial: a.partial + c.partial }), { same: 0, differs: 0, partial: 0 });
+    const total = t.same + t.differs + t.partial;
+    const pct = total ? Math.round((t.same / total) * 100) : 0;
+    const ogDiff = [...OG_NODES.values()].filter(ogDiffers).length;
+    const gaps = gapCategories();
+    const isNoApi = (c) => ENVS.every((e) => e.categories[c.key].gap === "noapi");
+    const noApiCats = gaps.filter(isNoApi);
+    const otherGaps = gaps.filter((c) => !isNoApi(c));
+    const empties = emptyCategories();
+    const meter = (c) => {
+      const tot = c.same + c.differs + c.partial;
+      return `<div class="meter" role="img" aria-label="${c.same} identical, ${c.differs} differ, ${c.partial} not in every environment">${
+        [[c.same, "var(--ok-mark)"], [c.differs, "var(--warn-mark)"], [c.partial, "var(--bad-mark)"]].filter(([v]) => v).map(([v, col]) => `<span style="width:${(v / tot) * 100}%;background:${col}"></span>`).join("")}</div>`;
+    };
+    const n0 = (v, tone) => (v ? `<span style="color:var(--${tone}-fg);font-weight:500">${v}</span>` : '<span class="zero">0</span>');
+
+    const versions = ENVS.map((e) => ({ label: e.label, v: e.probe.uemVersion })).filter((x) => x.v);
+    const versionNote = new Set(versions.map((x) => x.v)).size > 1
+      ? `<div class="callout">These environments run different UEM versions (${esc(versions.map((x) => `${x.label} ${x.v}`).join(", "))}). Where a category's API isn't available on a version, that environment is left out of the category rather than shown as missing.</div>`
+      : "";
+    return `<div class="stack">
+      ${versionNote}
+      <div class="grid kpis">
+        <div class="card kpi"><div class="lbl">Identical everywhere</div>${total
+          ? `<div class="val">${pct}%<small>${t.same} of ${total}</small></div>${meter(t)}`
+          : `<div class="val">–</div><div class="small muted">Nothing could be compared across environments</div>`}</div>
+        <div class="card kpi"><div class="lbl"><span class="mark warn"></span>Settings differ</div><div class="val">${t.differs}<small>${t.differs === 1 ? "resource" : "resources"}</small></div><div class="small muted">Same name everywhere, different settings</div></div>
+        <div class="card kpi"><div class="lbl"><span class="mark bad"></span>Not in every environment</div><div class="val">${t.partial}<small>${t.partial === 1 ? "resource" : "resources"}</small></div><div class="small muted">Configured in some environments only</div></div>
+        <div class="card kpi"><div class="lbl">Org Groups that differ</div><div class="val">${ogDiff}<small>of ${OG_NODES.size}</small></div><div class="small muted">Missing somewhere, or different resources</div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>By category</h3><p>Resources configured at each environment's top Org Group. Select a category to see its resources.</p></div>
+        <div class="card-b"><div class="tbl-wrap"><table>
+          <thead><tr><th>Category</th>${ENVS.map((e) => `<th class="num">${envHead(e)}</th>`).join("")}<th class="num">Identical</th><th class="num">Differ</th><th class="num">Not everywhere</th><th style="width:22%">Match</th></tr></thead>
+          <tbody>${cats.map((c) => `<tr class="row" data-goto-cat="${c.cat.key}">
+            <td><span style="display:inline-flex;gap:10px;align-items:center">${icon(c.cat.icon, "nav-ic")}${esc(c.cat.label)}</span></td>
+            ${ENVS.map((e) => { const x = e.categories[c.cat.key]; return `<td class="num">${x.gap ? `<span class="st na" title="${esc(gapReason(x))}">n/a</span>` : x.items.length}</td>`; }).join("")}
+            ${c.single ? `<td colspan="4" class="muted small">Only ${esc(c.collected.map((i) => ENVS[i].label).join(", ") || "no environment")} collected, not compared</td>`
+              : `<td class="num">${n0(c.same, "ok")}</td><td class="num">${n0(c.differs, "warn")}</td><td class="num">${n0(c.partial, "bad")}</td><td>${meter(c)}</td>`}</tr>`).join("")}
+          </tbody></table></div>
+          <div class="legend"><span><span class="mark ok"></span>Identical</span><span><span class="mark warn"></span>Settings differ</span><span><span class="mark bad"></span>Not in every environment</span></div>
+          ${empties.length ? `<div class="note">Nothing configured in any environment: ${esc(listJoin(empties.map((c) => c.label)))}.</div>` : ""}
+          ${noApiCats.length ? `<div class="note">No API available: ${esc(listJoin(noApiCats.map((c) => c.label)))}. The UEM API documents no way to read these for an Organization Group, so they can't be compared.</div>` : ""}
+          ${otherGaps.length ? `<div class="note">Not collected in any environment: ${esc(listJoin(otherGaps.map((c) => c.label)))}. See each environment card for the reason.</div>` : ""}
+        </div></div>
+    </div>`;
+  }
+
+  // ── Configuration ──
+  function renderConfig() {
+    const cats = comparedCategories();
+    // Any category can be opened, including ones with nothing to compare, so
+    // each environment's status (and anything one of them did collect) is
+    // always visible.
+    if (!state.category || !CATEGORIES.find((c) => c.key === state.category)) {
+      state.category = ((cats.find((c) => c.differs + c.partial > 0) || cats[0] || { cat: CATEGORIES[0] }).cat).key;
+    }
+    const navBtn = (c) => {
+      if (c.single) return `<button type="button" data-cat="${c.cat.key}" aria-current="${c.cat.key === state.category}" title="Only collected in one environment">
+        ${icon(c.cat.icon)}<span class="label">${esc(c.cat.label)}</span><span class="n">${c.rows.length}</span></button>`;
+      const d = c.differs + c.partial;
+      return `<button type="button" data-cat="${c.cat.key}" aria-current="${c.cat.key === state.category}">
+        ${icon(c.cat.icon)}<span class="label">${esc(c.cat.label)}</span>
+        <span class="n">${d ? badge(String(d), "count", `${d} with differences`) : `<span title="All identical">${c.rows.length}</span>`}</span></button>`;
+    };
+    const noApiNav = gapCategories().filter((c) => ENVS.every((e) => e.categories[c.key].gap === "noapi"));
+    const quiet = [...emptyCategories(), ...gapCategories().filter((c) => !noApiNav.includes(c))];
+    const dimBtn = (c, title, n) => `<button type="button" class="dim" data-cat="${c.key}" aria-current="${c.key === state.category}" title="${esc(title)}">${icon(c.icon)}<span class="label">${esc(c.label)}</span><span class="n">${n}</span></button>`;
+    const compared = cats.filter((c) => !c.single), singles = cats.filter((c) => c.single);
+    const nav = compared.map(navBtn).join("") +
+      (singles.length ? `<div class="grp">Only one environment collected</div>${singles.map(navBtn).join("")}` : "") +
+      (quiet.length ? `<div class="grp">Nothing to compare</div>${quiet.map((c) => categoryGapEverywhere(c) ? dimBtn(c, gapReason(ENVS[0].categories[c.key]), "n/a") : dimBtn(c, "Nothing configured in any environment", "0")).join("")}` : "") +
+      (noApiNav.length ? `<div class="grp">No API available</div>${noApiNav.map((c) => dimBtn(c, NO_API[c.key] || gapReason(ENVS[0].categories[c.key]), "–")).join("")}` : "");
+    const cmp = compareCategory(CATEGORIES.find((c) => c.key === state.category));
+    return `${toolbar({ ignore: true, placeholder: "Filter resources" })}
+      <div class="split"><div class="card nav" aria-label="Categories">${nav}</div><div>${renderCategory(cmp)}</div></div>`;
+  }
+
+  function cellFor(r, i, cat) {
+    const x = ENVS[i].categories[cat.key];
+    if (x.gap) return `<span class="st na" title="${esc(gapReason(x))}">${x.gap === "noapi" ? "No API available" : x.gap === "unsupported" ? "Not on this UEM version" : x.gap === "forbidden" ? "No permission" : "Not collected"}</span>`;
+    if (!r.items[i]) return `<span class="st quiet">${icon("minus")}Not configured</span>`;
+    if (r.status === "differs" && N > 2 && r.variant[i] != null) return badge(`Variant ${VARIANT(r.variant[i])}`, "warn");
+    if (!r.items[i].record) return `<span class="st quiet" title="Only the name was captured">${icon("check")}Configured</span>`;
+    return `<span class="st ${r.status === "same" ? "ok" : "quiet"}">${icon("check")}Configured</span>`;
+  }
+
+  function renderCategory(cmp) {
+    const cat = cmp.cat;
+    const notes = [];
+    for (const env of ENVS) {
+      const x = env.categories[cat.key];
+      if (x.gap === "unsupported") notes.push(`${esc(env.label)}: this category isn't available on its UEM version${env.probe.uemVersion ? ` (${esc(env.probe.uemVersion)})` : ""}, so it's left out here rather than shown as missing.`);
+      else if (x.gap === "forbidden") notes.push(`${esc(env.label)}: ${esc(gapReason(x))}`);
+      else if (x.gap) notes.push(`${esc(env.label)}: not collected (${esc(gapReason(x))}), so it's left out of this category.`);
+      else if (x.items.length && !x.detail) notes.push(`${esc(env.label)}: only names were captured, so its resources are compared by name, not settings.`);
+      if (x.truncated) notes.push(`${esc(env.label)}: the list was truncated during collection, so some resources may be missing here.`);
+    }
+    if (cmp.single) notes.unshift(cmp.collected.length === 1
+      ? `Only ${esc(ENVS[cmp.collected[0]].label)} could be collected for this category, so its resources are listed but not compared.`
+      : "No environment could be collected for this category.");
+    const rows = cmp.rows.filter((r) => (!state.diffOnly || r.status !== "same" || cmp.single) && matches(r.label));
+    const cols = ENVS.length + 2;
+    const body = rows.length === 0
+      ? `<tr><td colspan="${cols}" class="muted" style="text-align:center;padding:28px">${cmp.rows.length ? (state.search ? "No resources match the filter." : "Every resource in this category is identical. Choose “Everything” to list them.") : cmp.collected.length ? "Nothing configured in any environment that could be collected." : "Nothing could be collected for this category. See each environment's status above."}</td></tr>`
+      : rows.map((r) => {
+          const id = `cfg|${cat.key}|${r.key}`;
+          const open = state.open.has(id);
+          const s = STATUS[r.status];
+          const what = r.status === "differs" ? `${plural(r.changed, "setting")} ${r.changed === 1 ? "differs" : "differ"}` : r.status === "partial" ? `Only in ${listJoin(r.present.map((i) => ENVS[i].label))}` : r.status === "single" ? "Not compared" : "Identical";
+          return `<tr class="row${open ? " open" : ""}" data-open="${esc(id)}" aria-expanded="${open}">
+              <td class="item"><div class="nm"><span class="mark ${s.mark}" title="${esc(s.label)}"></span><span>${esc(r.label)}</span>${icon("chev", "chev")}</div>${r.platform ? `<span class="meta">${esc(r.platform)}</span>` : ""}</td>
+              <td style="white-space:nowrap">${r.status === "same" || r.status === "single" ? `<span class="st quiet">${what}</span>` : badge(what, r.status === "differs" ? "warn" : "bad")}</td>
+              ${ENVS.map((_, i) => `<td class="env">${cellFor(r, i, cat)}</td>`).join("")}</tr>
+            ${open ? `<tr class="detail"><td colspan="${cols}">${renderFieldDiff(r, id)}</td></tr>` : ""}`;
+        }).join("");
+    return `<div class="card">
+      <div class="card-h" style="display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-start;justify-content:space-between">
+        <div><h3 style="display:flex;gap:8px;align-items:center">${esc(cat.label)}</h3>
+          <div class="summary" style="margin-top:6px">${ENVS.map((env) => {
+            const x = env.categories[cat.key];
+            const text = x.gap === "noapi" ? "No API available" : x.gap === "unsupported" ? "Not on this UEM version" : x.gap === "forbidden" ? "No permission"
+              : x.gap === "absent" ? "Not in this snapshot" : x.gap ? "Not collected" : `${x.items.length} configured${x.items.length && !x.detail ? " (names only)" : ""}`;
+            return `<span title="${esc(x.gap ? gapReason(x) : "")}">${envHead(env)}: <b>${esc(text)}</b></span>`;
+          }).join("")}</div>
+          <div class="summary" style="margin-top:4px">
+            <span><b>${cmp.rows.length}</b> resources</span>
+            <span><span class="mark ok"></span><b>${cmp.same}</b> identical</span>
+            <span><span class="mark warn"></span><b>${cmp.differs}</b> settings differ</span>
+            <span><span class="mark bad"></span><b>${cmp.partial}</b> not in every environment</span>
+          </div></div>
+      </div>
+      <div class="card-b">
+        ${notes.length ? `<div class="callout">${notes.join("<br>")}</div>` : ""}
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Resource</th><th>Comparison</th>${ENVS.map((e) => `<th class="env">${envHead(e)}</th>`).join("")}</tr></thead>
+          <tbody>${body}</tbody></table></div>
+      </div></div>`;
+  }
+
+  function renderFieldDiff(row, id) {
+    const shown = row.present.filter((i) => row.items[i].record);
+    if (!shown.length) return '<p class="muted" style="margin:0">Only the name was captured for this resource, so there are no settings to show.</p>';
+    const flats = new Map(shown.map((i) => [i, flatFor(i, row.items[i]).f]));
+    const paths = [...new Set([...flats.values()].flatMap((f) => [...f.keys()]))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    const lines = paths.map((p) => {
+      const vals = shown.map((i) => (flats.get(i).has(p) ? flats.get(i).get(p) : undefined));
+      return { p, vals, changed: shown.length > 1 && new Set(vals.map((v) => (v === undefined ? "\u0000" : v))).size > 1 };
+    });
+    const changed = lines.filter((l) => l.changed).length;
+    const showAll = state.allFields.has(id) || changed === 0;
+    const visible = lines.filter((l) => showAll || l.changed);
+    const only = shown.length === 1 && (row.status === "partial" || row.status === "single");
+    const head = only
+      ? `<span>Only configured in <strong>${esc(ENVS[shown[0]].label)}</strong> · ${plural(paths.length, "setting")}</span>`
+      : changed
+        ? `<span><strong>${plural(changed, "setting")}</strong> ${changed === 1 ? "differs" : "differ"} out of ${paths.length}</span>`
+        : `<span>All ${paths.length} compared settings are identical</span>`;
+    const toggle = changed && !only ? `<span class="spacer"></span><div class="seg" role="radiogroup" aria-label="Settings to show">
+        <button type="button" role="radio" data-allfields="${esc(id)}" data-val="diff" aria-checked="${!state.allFields.has(id)}">Differences</button>
+        <button type="button" role="radio" data-allfields="${esc(id)}" data-val="all" aria-checked="${state.allFields.has(id)}">All settings</button></div>` : "";
+    const cell = (v) => (v === undefined ? '<td class="abs">not set</td>'
+      : v === "[]" ? '<td class="abs">none</td>' : v === "{}" ? '<td class="abs">empty</td>'
+      : `<td>${esc(v.length > 400 ? v.slice(0, 400) + "…" : v)}</td>`);
+    return `<div class="detail-head">${head}${toggle}</div>
+      <div class="tbl-wrap"><table class="diff-tbl">
+        <thead><tr><th>Setting</th>${shown.map((i) => `<th>${envHead(ENVS[i])}</th>`).join("")}</tr></thead>
+        <tbody>${visible.map((l) => `<tr class="${l.changed ? "chg" : ""}"><td class="path">${esc(l.p)}</td>${l.vals.map(cell).join("")}</tr>`).join("")}</tbody>
+      </table></div>`;
+  }
+
+  // ── Org Groups ──
+  function renderOrgs() {
+    if (!treeEnvs.length) return '<div class="empty">None of the environments include the Org Group hierarchy. Collect again with options.includeChildOgs set to true.</div>';
+    const list = [];
+    const visit = (path) => {
+      const n = OG_NODES.get(path);
+      if (!n) return;
+      const d = ogDiffers(n);
+      if ((!state.diffOnly || d || path === "") && matches(n.name)) list.push({ n, d });
+      for (const c of [...n.children].sort()) visit(c);
+    };
+    visit("");
+    if (!OG_NODES.has(state.og)) state.og = "";
+    const nav = list.map(({ n, d }) => `<button type="button" class="tree-row" style="--depth:${n.depth}" data-og="${esc(n.path)}" aria-current="${n.path === state.og}">
+        ${icon("building")}<span class="label">${esc(ogLabel(n))}</span>${d ? '<span class="mark warn" title="Differs between environments"></span>' : ""}
+        <span class="n"><span class="presence">${ENVS.map((e) => `<span class="dot sm${n.per[e.index] ? "" : " hollow"}" style="--env:${e.color}" title="${esc(e.label)}: ${n.per[e.index] ? "present" : "not present"}"></span>`).join("")}</span></span></button>`).join("");
+    return `${toolbar({ placeholder: "Filter Org Groups" })}
+      <div class="split"><div class="card nav" aria-label="Org Groups">${nav || '<p class="muted" style="padding:10px">No Org Groups match.</p>'}</div><div>${renderOgDetail(OG_NODES.get(state.og))}</div></div>`;
+  }
+
+  function renderOgDetail(n) {
+    const title = ogLabel(n);
+    const stat = [["Devices", (s) => s.devices], ["Users", (s) => s.users], ["Admins", (s) => s.admins]];
+    const rows = ogCompare(n);
+    const shown = rows.filter((r) => !r.gap && !r.empty && (!state.diffOnly || r.differ));
+    const quiet = rows.filter((r) => r.gap || r.empty).map((r) => r.cat.label);
+    const resRows = shown.map((r) => {
+      const rid = `og|${n.path}|${r.cat.key}`;
+      const open = state.open.has(rid);
+      const verdict = r.uneven.length ? badge(`${plural(r.uneven.length, "name")} not everywhere`, "bad") : r.differ ? badge("Count differs", "warn") : '<span class="st quiet">Identical</span>';
+      return `<tr class="row${open ? " open" : ""}" data-open="${esc(rid)}">
+          <td class="item"><div class="nm">${icon(r.cat.icon, "nav-ic")}<span>${esc(r.cat.label)}</span>${icon("chev", "chev")}</div></td>
+          <td style="white-space:nowrap">${verdict}</td>
+          ${ENVS.map((e, i) => `<td class="num env">${!n.per[i] ? '<span class="zero">–</span>' : r.counts[i] == null ? '<span class="st na">n/a</span>' : r.counts[i] ? r.counts[i] : '<span class="zero">0</span>'}</td>`).join("")}</tr>
+        ${open ? `<tr class="detail"><td colspan="${ENVS.length + 2}">${r.union.length === 0 ? '<span class="muted">No names were captured.</span>' : `<div class="tbl-wrap"><table class="diff-tbl"><thead><tr><th>Name</th>${ENVS.map((e) => `<th>${envHead(e)}</th>`).join("")}</tr></thead><tbody>
+            ${r.union.filter((nm) => !state.diffOnly || r.uneven.includes(nm)).map((nm) => `<tr class="${r.uneven.includes(nm) ? "chg" : ""}"><td style="font-family:var(--font-sans)">${esc(nm)}</td>${ENVS.map((e, i) => `<td style="font-family:var(--font-sans)">${!n.per[i] ? '<span class="zero">–</span>' : r.sets[i].has(nm) ? `<span class="st quiet">${icon("check")}Configured</span>` : `<span class="st quiet">${icon("minus")}Not configured</span>`}</td>`).join("")}</tr>`).join("") || `<tr><td colspan="${ENVS.length + 1}" class="muted" style="font-family:var(--font-sans)">Same names everywhere.</td></tr>`}
+          </tbody></table></div>`}</td></tr>` : ""}`;
+    }).join("");
+    return `<div class="stack">
+      <div class="card">
+        <div class="card-h"><h3>${esc(title)}</h3>
+          <p>${ENVS.map((e) => `${esc(e.label)}: ${n.per[e.index] ? esc(`${n.per[e.index].name || ""}${n.per[e.index].groupId ? ` (${n.per[e.index].groupId})` : ""}`) : "not present"}`).join(" · ")}</p></div>
+        <div class="card-b"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px">
+          ${ENVS.map((e) => { const o = n.per[e.index]; const st = (o && o.stats) || {}; return `<div>
+            <div class="small" style="display:flex;align-items:center;gap:6px;margin-bottom:6px;font-weight:500">${envHead(e)}</div>
+            <div class="metrics">${o ? stat.map(([l, f]) => `<div class="metric"><b>${num(f(st))}</b><span>${l}</span></div>`).join("") : '<div class="metric" style="grid-column:1/-1"><span>Not present in this environment</span></div>'}</div></div>`; }).join("")}
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Resources at this Org Group</h3><p>Counts and names of resources configured directly at this Org Group.</p></div>
+        <div class="card-b"><div class="tbl-wrap"><table>
+          <thead><tr><th>Category</th><th>Comparison</th>${ENVS.map((e) => `<th class="num env">${envHead(e)}</th>`).join("")}</tr></thead>
+          <tbody>${resRows || `<tr><td colspan="${ENVS.length + 2}" class="muted" style="text-align:center;padding:24px">${rows.some((r) => !r.gap && !r.empty) ? "No differences here. Choose “Everything” to list every category." : "No resources recorded."}</td></tr>`}</tbody></table></div>
+          ${quiet.length ? `<div class="note">Nothing to compare here: ${esc(listJoin(quiet))}.</div>` : ""}
+        </div></div>
+    </div>`;
+  }
+
+  // ───────────────────────────── Wiring ─────────────────────────────
+  function render() {
+    renderEnvCards();
+    renderTabs();
+    const y = window.scrollY;
+    view.innerHTML = state.tab === "overview" ? renderOverview() : state.tab === "config" ? renderConfig() : renderOrgs();
+    window.scrollTo(0, y);
+  }
+  function setTab(tab) {
+    state.tab = tab;
+    state.search = "";
+    try { history.replaceState(null, "", `#${tab}`); } catch { /* file:// in some browsers */ }
+    render();
+  }
+
+  document.addEventListener("click", (ev) => {
+    const t = ev.target.closest("[data-tab],[data-show],[data-toggle],[data-cat],[data-og],[data-open],[data-allfields],[data-goto-cat],#theme");
+    if (!t || t.disabled) return;
+    if (t.id === "theme") {
+      const root = document.documentElement;
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("ws1-env-compare:theme", root.dataset.theme); } catch { /* ignore */ }
+      paintThemeButton();
+      return;
+    }
+    if (t.dataset.tab) { ev.preventDefault(); setTab(t.dataset.tab); return; }
+    if (t.dataset.gotoCat) { state.category = t.dataset.gotoCat; setTab("config"); return; }
+    if (t.dataset.show) { state.diffOnly = t.dataset.show === "diff"; savePrefs(); render(); return; }
+    if (t.dataset.toggle === "ignore") { state.ignore = !state.ignore; catCache.clear(); render(); return; }
+    if (t.dataset.cat) { state.category = t.dataset.cat; render(); return; }
+    if (t.matches("[data-og]")) { state.og = t.dataset.og; render(); return; }
+    if (t.dataset.allfields) {
+      t.dataset.val === "all" ? state.allFields.add(t.dataset.allfields) : state.allFields.delete(t.dataset.allfields);
+      render();
+      return;
+    }
+    if (t.dataset.open) {
+      const id = t.dataset.open;
+      state.open.has(id) ? state.open.delete(id) : state.open.add(id);
+      render();
+    }
+  });
+
+  let searchTimer = null;
+  document.addEventListener("input", (ev) => {
+    if (!ev.target.matches("[data-search]")) return;
+    clearTimeout(searchTimer);
+    const value = ev.target.value;
+    searchTimer = setTimeout(() => {
+      state.search = value;
+      render();
+      const box = view.querySelector("[data-search]");
+      if (box) { box.focus(); box.setSelectionRange(value.length, value.length); }
+    }, 150);
+  });
+
+  try {
+    const theme = localStorage.getItem("ws1-env-compare:theme");
+    if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+  } catch { /* ignore */ }
+  const fromHash = location.hash.replace("#", "");
+  if (["overview", "config", "orgs"].includes(fromHash)) state.tab = fromHash;
+
+  renderHeader();
+  render();
+})();
+</script>
+</body>
+</html>

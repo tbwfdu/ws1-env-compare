@@ -1,0 +1,16 @@
+{
+  "apiUrl": "https://asXXXX.awmdm.com",
+  "groupId": "customercorp",
+  "auth": {
+    "mode": "oauth",
+    "oauth": {
+      "tokenUrl": "https://na.uemauth.workspaceone.com/connect/token",
+      "clientId": "REPLACE_WITH_CLIENT_ID",
+      "clientSecret": "REPLACE_WITH_CLIENT_SECRET"
+    }
+  },
+  "options": {
+    "includeChildOgs": true,
+    "httpTimeoutSeconds": 60
+  }
+}
