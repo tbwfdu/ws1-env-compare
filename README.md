@@ -12,11 +12,25 @@ page uses the look of the blueprint-engine console (Prism colours, Outfit font,
 console badges, cards and tables). It works offline; the Outfit font loads from
 Google Fonts when online and falls back to the system font otherwise.
 
+![The Overview tab: 89 percent of resources identical across Prod, UAT and Dev, with the differences counted by category](docs/screenshots/001-overview.png)
+
 ## Requirements
 
 - PowerShell 7.0+ (Windows, macOS or Linux).
 - For each environment: a UEM API client with read-only access, either
   OAuth (preferred) or Basic auth with a tenant API key.
+
+## Install
+
+There is no installer: the tool is one PowerShell script plus its `lib` folder.
+
+1. Install PowerShell 7 or later if you do not have it.
+   - Windows: `winget install --id Microsoft.PowerShell`
+   - macOS: `brew install --cask powershell`
+   - Linux: see Microsoft's PowerShell install guide for your distribution.
+2. Download or clone this repository and keep `Compare-WS1Environments.ps1` next to the `lib` and `probe` folders.
+3. Try it without any tenant: open `samples/sample-report.html` in a browser to see a finished report built from synthetic data.
+4. When you are ready to compare your own environments, create one config file per environment (next section) and run the command under Usage.
 
 ## Config file
 
@@ -100,6 +114,26 @@ the prompt or `-AcceptEula`) in `eula-acceptance.json` under
 `~/.config/ws1-probe/` on macOS and Linux, or `%APPDATA%\ws1-probe\` on
 Windows. That's the same file the probe uses. It records the last acceptance
 only; it doesn't stop the agreement being shown.
+
+## Screenshots
+
+These screenshots use the synthetic sample report (`samples/sample-report.html`), not a real tenant.
+
+**Settings differ, by category.** Device Profiles has one profile whose settings differ and one that is missing in UAT.
+
+![Configuration tab filtered to differences, showing Device Profiles](docs/screenshots/002-configuration-settings-differ.png)
+
+**One resource, setting by setting.** `General.AllowRemoval` is Always in Prod and Dev, and WithAuthorization in UAT.
+
+![A Passcode profile expanded to show the one setting that differs](docs/screenshots/003-resource-detail.png)
+
+**Not in every environment.** The Smart Group UAT Pilot Devices exists only in UAT.
+
+![Smart Groups filtered to differences, showing a group present in only one environment](docs/screenshots/004-not-in-every-environment.png)
+
+**Org Groups side by side.** Japan exists in Prod and Dev but not in UAT.
+
+![Org Groups tab comparing the hierarchies of the three environments](docs/screenshots/005-org-groups.png)
 
 ## Collection
 
